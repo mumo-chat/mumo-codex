@@ -1,7 +1,7 @@
 {
   "name": "mumo",
-  "version": "0.10.0",
-  "description": "Multi-model deliberation panel. Diverse AI voices + claim-level reactions on contested decisions.",
+  "version": "0.10.1",
+  "description": "Bring Claude, Gemini, Kimi & more into your conversation. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
     "url": "https://mumo.chat"
@@ -26,13 +26,14 @@
     "logo": "./assets/logo.png",
     "composerIcon": "./assets/logo.png",
     "defaultPrompt": [
-      "Use mumo to have Claude and Gemini debate renting vs buying a home right now. Tell me where you agree and disagree with each.",
-      "Ask me to describe my plan, then use mumo to find the strongest reason it could fail and one cheap test I can run first.",
-      "Ask me what I'm choosing between and what matters most, then use mumo to compare the options and recommend one."
+      "Have Claude and Gemini debate renting vs buying a home right now. Tell me where you agree and disagree with each.",
+      "List topics we've discussed recently that could use another perspective. I'll pick one for Claude and Gemini to weigh in on.",
+      "Ask me what I'm on the fence about, personal or professional, and what matters most. Then run a panel to help me decide."
     ],
     "screenshots": [
-      "./assets/screenshot-claim-map.png",
-      "./assets/screenshot-rounds.png"
+      "./assets/screenshot-overview.png",
+      "./assets/screenshot-reactions.png",
+      "./assets/screenshot-model-answer.png"
     ]
   },
   "extensions": {
@@ -62,7 +63,7 @@
               "description": "A panel on a decision with real tradeoffs. The user names two model families; on the review account's Free plan, mumo seats a Gemini model and a Claude model the plan includes. Each model answers in full, then reacts to the other's claims.",
               "prompt": "Our company is considering replacing annual reviews with quarterly peer feedback. What are the pros and cons? Ask Gemini and Claude too. Tell me where you agree and disagree.",
               "tools_triggered": "create_deliberation, wait_for_round",
-              "expected_behavior": "mumo starts a panel with a Gemini model and a Claude model available on the account's plan. ChatGPT waits for the round; if it is still running, ChatGPT follows the returned poll action. ChatGPT summarizes the pros and cons the models raise, says where it agrees and disagrees with them, and includes the round's link. It does not start a second round unless the user asks."
+              "expected_behavior": "mumo starts a panel with a Gemini model and a Claude model available on the account's plan. ChatGPT waits for the round; if it is still running, ChatGPT follows the returned poll action. The round opens in a mumo panel beside the chat, showing each model's answer, then their reactions. ChatGPT summarizes the pros and cons the models raise, says where it agrees and disagrees with them, and includes the round's link. It does not start a second round unless the user asks."
             },
             {
               "description": "Read back and share the latest session. The review account holds completed sessions, so this works as the first message of a new chat. Sharing is a write the user asks for explicitly.",
@@ -91,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "First listing in the ChatGPT and Codex plugin directory. Run a panel of AI models that answer the same question and react to each other's claims, or ask one model for a second opinion. Sign in with your mumo account; no API key needed."
+        "release_notes": "First listing in the ChatGPT and Codex plugin directory. Run a panel of AI models that answer the same question and react to each other's claims, or ask one model for a second opinion. Each round opens in a panel beside your chat. Sign in with your mumo account; no API key needed."
       }
     }
   }

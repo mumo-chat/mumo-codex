@@ -1,6 +1,6 @@
 ---
 name: mumo
-description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations. Connects with a mumo sign-in (`codex mcp login mumo`).
+description: For contested decisions or questions with multiple defensible framings, connects to AI models from different labs (Claude, GPT, Gemini, Grok, Kimi, and more) via mumo's MCP server. Runs a multi-model deliberation, where the models answer the prompt and then react to each other's answers, or asks a single model for a second opinion. Use for architecture/product decisions, design and plan review before implementation, pre-launch pressure tests, or when the user explicitly requests a panel, a second opinion from another model, or another lab's model. Especially valuable before implementing changes touching auth, security, tokens, payments, data exposure, or migrations. Also fits when the user says they are going in circles, wants fresh eyes on something, or asks what they are missing or what to cut. Connects with a mumo sign-in.
 ---
 
 # mumo
@@ -9,15 +9,18 @@ mumo brings in models from other labs (Claude, GPT, Gemini, Grok, Kimi, and more
 
 ## Setup
 
-The mumo MCP server is bundled with this plugin (`.mcp.json` at the plugin root). It uses HTTP transport against `https://mumo.chat/api/mcp/oauth` and connects with a browser sign-in; no API key is required.
+The plugin bundles the mumo MCP server (`https://mumo.chat/api/mcp/oauth`) and connects with a browser sign-in; no API key is required. If the server is not connected or tools return auth errors, ask the user to sign in:
 
-If the server is not signed in or tools return auth errors, ask the user to sign in from a terminal with `codex mcp login mumo`, allow access in the browser, then start a new Codex thread. `codex mcp list` shows `OAuth` in the Auth column once it is signed in.
+- **ChatGPT or Codex app:** open **Plugins**, select `mumo`, then under **MCP servers** select `mumo`, choose **Connect**, and allow access in the browser.
+- **Codex CLI:** run `codex mcp login mumo`, allow access in the browser, then start a new thread. `codex mcp list` shows `OAuth` in the Auth column once it is signed in.
+
+If a tool answers `Error: region_unavailable`, mumo is not available where the user is connecting from. Relay the message as written and do not retry.
 
 ## When to use
 
 Choose by what the decision needs:
 
-- **A panel (`create_deliberation`)** when disagreement between models is the point: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
+- **A panel (`create_deliberation`)** when the decision would benefit from multiple perspectives: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, a design that keeps growing and needs someone to say what to cut, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
 - **One model (`ask_a_model`)** when a single outside opinion is enough: the user names a model or lab, or you want a second read on a design choice or a stubborn bug without a reaction pass.
 
 Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, and normal edit-test cycles.
@@ -64,7 +67,7 @@ These are defaults. If the user prefers more autonomy (e.g., "don't ask before a
 
 `ask_a_model` puts a question to ONE model you name (`model` is required: a model ID from `list_models`, or a family name such as `"gemini"`). Use it when a single outside opinion is enough: a quick second read from another lab's model, or a question for one specific model. It returns the same ack as `create_deliberation`. Read the answer with `wait_for_round`, and continue the conversation with `append_round`.
 
-It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever disagreement between models is the point.
+It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever the decision would benefit from multiple perspectives.
 
 A session's models are fixed when it is created. To put an `ask_a_model` exchange in front of a panel, call `create_deliberation` and pass the exchange in `reference`. For a second opinion from a different model, call `ask_a_model` again with that model.
 

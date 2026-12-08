@@ -2,7 +2,7 @@ interface:
   display_name: "mumo"
   short_description: "Claude, Gemini & more weigh in"
   brand_color: "#7C6F9F"
-  default_prompt: "Ask me to paste an answer I don't trust, then use mumo to check it for errors, hidden assumptions and missing caveats."
+  default_prompt: "Ask me what I'm on the fence about, personal or professional, and what matters most. Then run a panel to help me decide."
 
 policy:
   allow_implicit_invocation: true
