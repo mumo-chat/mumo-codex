@@ -11,8 +11,9 @@ it, so the upload never fails on a rule we have already met.
 What the portal's upload check enforces (each one failed an upload once):
 
 1. No `interface.screenshots` in any manifest ("Remove `interface.screenshots`
-   from the plugin manifest"). Screenshots are uploaded in the portal form.
-   The image files stay out of the ZIP too.
+   from the plugin manifest"). The portal has no screenshot field and
+   OpenAI's docs name none: the listing is the name, icon, descriptions and
+   starter prompts. The image files stay out of the ZIP too.
 2. A root `mcp.json` that declares the server for "App setup":
    `type: streamable-http`, the URL, and sign-in under
    `extensions["com.openai"].auth` with `authorizationUrl`, `tokenUrl` and
@@ -214,7 +215,7 @@ def main():
     print(f"wrote {out} ({out.stat().st_size:,} bytes, {len(files)} files, version {codex['version']})")
     if not args.demo_url:
         print("no demo video URL in the package: enter it in the portal, or rebuild with --demo-url")
-    print("screenshots are not in the package: upload them in the portal form")
+    print("screenshots are not in the package: the directory listing does not take them")
 
 
 if __name__ == "__main__":
