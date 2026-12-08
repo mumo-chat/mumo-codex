@@ -15,7 +15,8 @@ What the portal's upload check enforces (each one failed an upload once):
    The image files stay out of the ZIP too.
 2. A root `mcp.json` that declares the server for "App setup":
    `type: streamable-http`, the URL, and sign-in under
-   `extensions["com.openai"].auth`. It must NOT carry `enabled_tools`
+   `extensions["com.openai"].auth` with `authorizationUrl`, `tokenUrl` and
+   `client.mode` (see OAUTH below; `type: oauth` alone is incomplete). It must NOT carry `enabled_tools`
    ("App setup does not support these MCP settings: enabled_tools"). Without
    this file the check reads `.mcp.json` and rejects its `enabled_tools`.
 3. A root `plugin.json` in the agent-plugins format: the Codex manifest with
@@ -25,6 +26,13 @@ What the portal's upload check enforces (each one failed an upload once):
    plain list, beside `test_cases`.
 5. `review.demo_recording_url`: required before the package can be submitted
    for review. Pass it with `--demo-url`, or enter it in the portal.
+
+The ZIP only DESCRIBES the server. The live connection is made in the portal:
+MCPs > Connect, domain verification, sign-in, then a tool scan. A ZIP uploaded
+by hand into the ChatGPT desktop app has no such connection: its server row
+shows with nothing behind it and the tools are unavailable, unless the same
+URL was added first with "Add custom MCP server". A test on a machine that
+ever added that custom server proves nothing about a fresh install.
 
 The Codex files (`.codex-plugin/plugin.json`, `.mcp.json`) go in unchanged
 apart from rule 1, so the package still installs in Codex.
@@ -50,6 +58,23 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 PLUGIN = REPO / "plugins" / "mumo"
 SKIP_NAMES = {".DS_Store"}
+
+# mumo's sign-in endpoints, as published at
+# https://mumo.authkit.app/.well-known/oauth-authorization-server. OpenAI
+# requires them in the package "even if your provider publishes them in
+# discovery metadata"; with only `type: oauth` the installed plugin lists the
+# server but offers no way to connect it.
+OAUTH = {
+    "type": "oauth",
+    "authorizationUrl": "https://mumo.authkit.app/oauth2/authorize",
+    "tokenUrl": "https://mumo.authkit.app/oauth2/token",
+    # `cimd`, never `dcr`: mumo recognises ChatGPT and Codex by their published
+    # client id (https://chatgpt.com/oauth/client.json). A dynamically
+    # registered client has a random id, which mumo treats as an unknown app:
+    # no round viewer, an "unverified app" connect screen, and the API default
+    # panel instead of the chat one.
+    "client": {"mode": "cimd"},
+}
 
 
 def fail(msg):
@@ -89,7 +114,7 @@ def build(demo_url):
             name: {
                 "type": "streamable-http",
                 "url": server["url"],
-                "extensions": {"com.openai": {"auth": {"type": "oauth"}}},
+                "extensions": {"com.openai": {"auth": copy.deepcopy(OAUTH)}},
             }
             for name, server in mcp["mcpServers"].items()
         },
@@ -154,6 +179,11 @@ def check(codex, root, root_mcp, files):
     for server in root_mcp["mcpServers"].values():
         need(server["url"].startswith("https://"), "MCP server URL must be HTTPS")
         need("enabled_tools" not in server and "headers" not in server, "root mcp.json carries a setting App setup rejects")
+        auth = server["extensions"]["com.openai"]["auth"]
+        for key in ("authorizationUrl", "tokenUrl"):
+            need(str(auth.get(key, "")).startswith("https://"), f"auth.{key} must be an HTTPS URL")
+        mode = auth.get("client", {}).get("mode")
+        need(mode == "cimd", "auth.client.mode must be cimd (a dcr client is an unknown app to mumo: no viewer)")
     skill = files["skills/mumo/SKILL.md"].decode()
     front = skill.split("---")[1]
     desc = re.search(r"^description:\s*(.+)$", front, re.M)
