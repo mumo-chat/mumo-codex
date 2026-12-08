@@ -7,7 +7,7 @@ Clearer guidance on when a panel helps, sign-in steps for the app, and a refresh
 - The skill's description now also names the moments people describe in their own words: going in circles, wanting fresh eyes, or asking what they are missing or what to cut.
 - "When to use" says a panel fits when a decision would benefit from multiple perspectives, and adds a design that keeps growing and needs someone to say what to cut.
 - Setup now gives the sign-in steps for the ChatGPT and Codex apps (Plugins, mumo, MCP servers, Connect) as well as the Codex CLI, and says what to do when mumo is not available in the user's region.
-- New plugin description, and three new starter prompts: a renting-vs-buying debate between Claude and Gemini, picking a recent topic for a second perspective, and help with a decision you are on the fence about. The skill's starter is now the third of these.
+- New plugin description, a tightened listing description, and three new starter prompts: a renting-vs-buying debate between Claude and Gemini, picking a recent topic for a second perspective, and help with a decision you are on the fence about. The skill's starter is now the third of these.
 - New screenshots show a round in the panel that opens beside the chat: the overview, the models' reactions, and one model's full answer.
 
 ## 0.10.0 — 2026-12-02
