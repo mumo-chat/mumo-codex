@@ -1,6 +1,6 @@
 interface:
   display_name: "mumo"
-  short_description: "Claude, Gemini & more weigh in"
+  short_description: "Ask a panel of AI models"
   brand_color: "#7C6F9F"
   default_prompt: "Ask me what I'm on the fence about, personal or professional, and what matters most. Then run a panel to help me decide."
 

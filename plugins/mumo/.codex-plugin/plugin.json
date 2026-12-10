@@ -1,7 +1,7 @@
 {
   "name": "mumo",
-  "version": "0.10.1",
-  "description": "Bring Claude, Gemini, Kimi & more into your conversation. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.",
+  "version": "0.10.2",
+  "description": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. Or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
     "url": "https://mumo.chat"
@@ -14,8 +14,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "mumo",
-    "shortDescription": "Claude, Gemini & more weigh in",
-    "longDescription": "Ask a panel of supported AI models, including Claude and Gemini, to weigh in on the same question. Each model reacts to the others' claims, so you can see where they agree and what still needs testing.\n\nUse it when a decision, plan, or design would benefit from more than one perspective: a choice with real tradeoffs, a plan or draft you want pressure-tested, an architecture or design choice, or a question with no settled answer. You can also ask a single model for a second opinion.\n\nPanel rounds usually take a minute or two; timing varies by model and request. Completed rounds you can read include a link to the available answers and reactions. Your sessions are visible to you in mumo. If you create a share link, anyone with that link can read the shared snapshot.\n\nYour prompts are sent to the model providers that serve the models in your panel, and to other service providers when used; the full list is at mumo.chat/legal/providers. mumo processes connected-app requests to provide the service. Connected-app sessions are excluded from Platform Improvement and Dataset Contribution. The Privacy Policy describes retention, operational and safety practices.\n\nmumo is available in the United States and Canada, excluding Quebec. Your mumo account is created when you sign in.",
+    "shortDescription": "Ask a panel of AI models",
+    "longDescription": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. You see where they agree, where they split, and what questions are still open.\n\nUse it when a decision, plan, or design would benefit from more than one perspective: a choice with real tradeoffs, a plan or draft you want pressure-tested, an architecture or design choice, or a question with no settled answer. You can also ask a single model for a second opinion.\n\nPanel rounds usually take a minute or two; timing varies by model and request. Completed rounds you can read include a link to the available answers and reactions. Your sessions are visible to you in mumo. If you create a share link, anyone with that link can read the shared snapshot.\n\nYour prompts are sent to the model providers that serve the models in your panel, and to other service providers when used; the full list is at mumo.chat/legal/providers. mumo processes connected-app requests to provide the service. Connected-app sessions are excluded from Platform Improvement and Dataset Contribution. The Privacy Policy describes retention, operational and safety practices.\n\nmumo is available in the United States and Canada, excluding Quebec. Your mumo account is created when you sign in.",
     "developerName": "mumo",
     "category": "Productivity",
     "capabilities": ["Interactive"],

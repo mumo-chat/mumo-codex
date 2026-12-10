@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2 — 2026-12-10
+
+Listing text only. The skill, the tools and the server address are unchanged.
+
+- New subtitle: "Ask a panel of AI models".
+- New plugin description and a new opening paragraph for the listing description. Both now say what a panel does: multiple AI models respond to your prompt, then challenge and build on each other's answers.
+
 ## 0.10.1 — 2026-12-08
 
 Clearer guidance on when a panel helps, sign-in steps for the app, and a refreshed listing.
