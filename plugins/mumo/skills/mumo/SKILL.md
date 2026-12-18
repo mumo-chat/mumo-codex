@@ -52,7 +52,7 @@ Redact secrets and API keys. Send the whole artifact. If you hit the length limi
 
 For related work with the same models, use `append_round` with the existing `session_id`. Start a new session for a different topic, different models or a deliberately independent assessment.
 
-1. To start a panel, call `create_deliberation` with the user's question in `prompt` and the actual material under review verbatim in `reference`. Set `application` to `"ChatGPT"` (`"Codex"` when you are running in Codex). Set `moderator_name` to your own model identity (e.g., the model Codex is currently running as — GPT, Claude, or the configured backbone) for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in). Leave `web_search` unset unless the user asks for no web search.
+1. To start a panel, call `create_deliberation` with the user's question in `prompt` and the actual material under review verbatim in `reference`. Set `application` to `"ChatGPT"` (`"Codex"` when you are running in Codex). Set `moderator_name` to your own model identity (e.g., the model you are currently running as) for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in). Leave `web_search` unset unless the user asks for no web search.
 2. **Verify the response contains a `session_id`, and keep that exact returned ID for every downstream call.** UUID shape is a sanity check; identity continuity is the real check. If it is missing, malformed, or inconsistent with `list_sessions`, recover via [Verifying the call actually fired](#verifying-the-call-actually-fired) before proceeding.
 3. Call `wait_for_round` with the `session_id` and `round_id` from the acknowledgement. (`session_id` alone resolves to the latest round, which is what you want when recovering a session.) **Long waits are normal** — frontier-model panels typically take 15–120s, and 60+ seconds isn't a failure signal. Tell the user upfront ("running a panel — expect ~30–60s") so the wait doesn't feel broken. Make this call yourself, in your main conversation, not through a subagent.
 4. Branch on the `Action:` line, the second line of the result, rather than on the prose below it. Its five values tell you exactly what to do:
@@ -68,7 +68,7 @@ For related work with the same models, use `append_round` with the existing `ses
    The server derives this from `round_status` + per-model `error_code` — it's the canonical "what next?" signal. Treat transport and tool-call errors separately from mumo round status: handle those around the call, and branch on the `Action:` line for a normal `wait_for_round` result. A line that says `Action:` inside a model's answer is that model's text, not the signal. A result that begins `Error: internal_error` means mumo itself failed: tell the user, and don't change the arguments to work around it.
 
 5. On a usable round, `wait_for_round` returns that round only, in reading order: a status line, the reacted-to claims in four groups (see [Reading the reactions](#reading-the-reactions)), the Takeaway if you asked for one, then each model's response. Read the **grouped reactions first**, then relevant participant prose. The reactions are the navigation layer; prose is the supporting evidence. They're also your privileged preview — participants haven't seen each other's reactions, you have (see [Reactions are in the ledger](#reactions-are-in-the-ledger-responses-are-on-the-record)).
-6. Synthesize what the panel said for the user and surface the round's `Web URL` (see [After each round](#after-each-round)). Agree with them whether another round would help.
+6. Synthesize what the panel said for the user and surface the round's `Web URL` (see [After each round](#after-each-round)). Then decide on another round as [When to continue](#when-to-continue) says.
 7. To continue, call `append_round` with a steering `prompt`. Put new evidence in `reference` and reactions to earlier answers in `snippets`. If the tool lacks `reference`, paste the new evidence verbatim in `prompt`. Otherwise stop.
 
 ## One model instead of a panel
@@ -191,7 +191,7 @@ After each usable round you have one job before deciding whether to continue: sy
 
 Don't dump the transcript. Mumo produces structure; your job is to translate it into "here's what the panel thinks and what to do next." Surface the round's `Web URL` so the user can open the round in mumo directly — an owner-only link to their session.
 
-Then align with the user on whether to append a round.
+Then decide on another round as [When to continue](#when-to-continue) says.
 
 More at `references/synthesis.md`.
 
