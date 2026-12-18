@@ -92,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "The skill reinforces sending the material under review verbatim, not a summary of it. A follow-up round can now carry new or changed material too, so a revised draft stays in the same session with the same models."
+        "release_notes": "The skill reinforces sending material verbatim, rather than summarized, when the user requests critical review. A follow-up round can now carry new or changed material too, so a revised draft stays in the same session with the same models."
       }
     }
   }
