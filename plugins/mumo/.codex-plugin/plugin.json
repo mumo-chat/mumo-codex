@@ -1,6 +1,6 @@
 {
   "name": "mumo",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "description": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. Or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
@@ -88,11 +88,11 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin does not sell plans or credits, start subscriptions or upgrades, or process payments. It uses the entitlements of an existing mumo account. Tool results may show model availability, credit balances and usage costs. Some limit messages link to mumo's public plans page. Purchases, if any, take place separately on mumo's website."
+        "commerce_description": "The plugin does not sell plans or credits, start subscriptions or upgrades, or process payments. It uses the entitlements of an existing mumo account. Tool results may show model availability, credit balances and usage costs. Purchases, if any, take place separately on mumo's website."
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "First listing in the ChatGPT and Codex plugin directory. Run a panel of AI models that answer the same question and react to each other's claims, or ask one model for a second opinion. Each round opens in a panel beside your chat. Sign in with your mumo account; no API key needed."
+        "release_notes": "The skill reinforces sending material verbatim, rather than summarized, when the user requests critical review. A follow-up round can now carry new or changed material too, so a revised draft stays in the same session with the same models."
       }
     }
   }
