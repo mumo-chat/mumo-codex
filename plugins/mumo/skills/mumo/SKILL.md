@@ -235,7 +235,7 @@ Omit `models` and mumo selects the panel. If the user names a lab or family ("as
 
 ## Reasoning level
 
-Each model runs at a default reasoning level, shown in `list_models`. mumo Premium users can set `response_reasoning` on `create_deliberation`, `ask_a_model` or `append_round`. Use it when the user asks for more or less reasoning, choosing from the options `list_models` shows. On a panel it applies to every model. To set one model's level, name the panel in `models` and use `model_options`. A choice stays in effect for later rounds until you send a new one.
+Each model runs at a default reasoning level, shown in `list_models`. mumo Premium users can change it. Do this when the user asks for more or less reasoning, choosing from the options `list_models` shows for that model. On `ask_a_model`, set `response_reasoning`. On `create_deliberation` or `append_round`, set `model_options` for each model you want to change, using its exact ID: `{"<model id>": {"response_reasoning": "<level>"}}`. When starting a panel this way, also name its models in `models`. A choice stays in effect for later rounds until you send a new one.
 
 ## Reference
 
