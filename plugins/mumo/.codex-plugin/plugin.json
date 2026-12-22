@@ -1,6 +1,6 @@
 {
   "name": "mumo",
-  "version": "0.10.3",
+  "version": "1.0.0",
   "description": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. Or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
@@ -92,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "The skill reinforces sending material verbatim, rather than summarized, when the user requests critical review. A follow-up round can now carry new or changed material too, so a revised draft stays in the same session with the same models."
+        "release_notes": "Each model's default reasoning level is now shown, and mumo Premium users can ask for more or less reasoning. Instructions clarified so when you want the same models to look again, that's more likely to continue an existing session than start a new one - and when you want 2 or 3 models to answer the same question, that's more likely to create a deliberation than to fan out single-model requests in parallel."
       }
     }
   }

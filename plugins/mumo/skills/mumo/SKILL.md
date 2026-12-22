@@ -233,6 +233,10 @@ The panel does not need to converge. Sometimes the right output is a clear map o
 
 Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. If the user names two or three ("ask Claude and GPT"), pass them all in `create_deliberation`'s `models`. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
 
+## Reasoning level
+
+Each model runs at a default reasoning level, shown in `list_models`. mumo Premium users can set `response_reasoning` on `create_deliberation`, `ask_a_model` or `append_round`. Use it when the user asks for more or less reasoning, choosing from the options `list_models` shows. On a panel it applies to every model. To set one model's level, name the panel in `models` and use `model_options`. A choice stays in effect for later rounds until you send a new one.
+
 ## Reference
 
 - MCP docs: https://mumo.chat/docs/mcp
