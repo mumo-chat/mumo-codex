@@ -23,7 +23,7 @@ Choose by what the decision needs:
 - **A panel (`create_deliberation`)** when the decision would benefit from multiple perspectives: the solution space is wide, failure modes are hidden, you may be anchored on a design, or rollback would be hard. Typical cases: architecture decisions with non-obvious tradeoffs, plan or design review before commitment, a design that keeps growing and needs someone to say what to cut, pre-launch pressure tests, debugging that is still stuck after several failed repair attempts, adversarial review of a risky diff before commit, memory/skill promotion gates, strategy questions with multiple defensible framings, or an explicit request for a panel. If you authored the plan or code under review, that is a reason FOR a panel: the author is the worst-positioned reviewer of their own work.
 - **One model (`ask_a_model`)** when a single outside opinion is enough: the user names a model or lab, or you want a second read on a design choice or a stubborn bug without a reaction pass.
 
-Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, and normal edit-test cycles.
+Skip mumo for factual lookups, syntax help, routine refactors, formatting, dependency bumps with clear errors, normal edit-test cycles, and repetitive per-edit or per-item batch checks.
 
 ## Playbooks
 
@@ -50,7 +50,7 @@ Redact secrets and API keys. Send the whole artifact. If you hit the length limi
 
 ## Basic loop
 
-For related work with the same models, use `append_round` with the existing `session_id`. Start a new session for a different topic, different models or a deliberately independent assessment.
+For the same artifact or decision with the same models (panel or single-model), use `append_round` with the existing `session_id` and put revised material in `reference`. Natural requests like "run my changes by the panel again" or "what does Claude think of the revised version?" are approval to append. If the user has approved follow-up rounds without asking, specifically for mumo, append only when another round would likely change the outcome; otherwise offer and wait. Start a new session for a new topic, different models, or a fresh look.
 
 1. To start a panel, call `create_deliberation` with the user's question in `prompt` and the actual material under review verbatim in `reference`. Set `application` to `"ChatGPT"` (`"Codex"` when you are running in Codex). Set `moderator_name` to your own model identity (e.g., the model you are currently running as) for audit clarity — not the user's name; their identity is already on the session. Leave `takeaway` off unless the user asks for one — see [Takeaway](#takeaway-opt-in). Leave `web_search` unset unless the user asks for no web search.
 2. **Verify the response contains a `session_id`, and keep that exact returned ID for every downstream call.** UUID shape is a sanity check; identity continuity is the real check. If it is missing, malformed, or inconsistent with `list_sessions`, recover via [Verifying the call actually fired](#verifying-the-call-actually-fired) before proceeding.
@@ -77,7 +77,7 @@ For related work with the same models, use `append_round` with the existing `ses
 
 It is not a deliberation. With no other models there are no cross-model reactions and no Takeaway, so skip the reaction-reading steps and read the answer directly. Reach for `create_deliberation` whenever the decision would benefit from multiple perspectives.
 
-A session's models are fixed when it is created. To put an `ask_a_model` exchange in front of a panel, call `create_deliberation` and pass the exchange in `reference`. For a second opinion from a different model, call `ask_a_model` again with that model.
+A session's models are fixed when it is created. To put an `ask_a_model` exchange in front of a panel, call `create_deliberation` and pass the exchange in `reference`. When the user wants two or three models to answer the same question, call `create_deliberation` once with those models. Each answers independently before reacting to the others. If the user later asks for another model's separate opinion, call `ask_a_model` with that model.
 
 ## Prompt voice
 
@@ -197,7 +197,7 @@ More at `references/synthesis.md`.
 
 ## When to continue
 
-If the user has approved follow-up rounds without asking, specifically for mumo, append when another round would likely change the outcome. Otherwise, offer the follow-up and wait for approval.
+The approval rule for follow-ups is at the top of [Basic loop](#basic-loop).
 
 Append another round when:
 
@@ -231,7 +231,7 @@ The panel does not need to converge. Sometimes the right output is a clear map o
 | See the models on your plan | `list_models` |
 | Check wallet balance | `get_credit` |
 
-Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. Pass it the same `application` you send on `create_deliberation`, so the family defaults and the default panel it shows are the ones your call will use. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
+Omit `models` and mumo selects the panel. If the user names a lab or family ("ask Gemini", "get GPT's view"), pass the family name as the model: `"claude"`, `"gpt"`, `"gemini"`, and so on. It resolves to that family's default on the user's plan, and the ack says which model it chose. If the user names two or three ("ask Claude and GPT"), pass them all in `create_deliberation`'s `models`. Call `list_models` when the user wants one specific model, a cheaper or stronger one, or to see what their plan includes. If the ack notes that a model is from the same lab as you, tell the user: a different lab gives a more independent opinion. More on model selection: `references/model-selection.md`.
 
 ## Reference
 

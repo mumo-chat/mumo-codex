@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Clearer follow-ups, and one panel when you want several models.
+
+- When you ask to consult the same model or panel again about the same work, the agent continues that session and sends the revised material, for a panel or a single model. Your request is the approval. For a follow-up it thinks of itself, the rule is unchanged: it offers and waits, unless you have approved mumo follow-ups without asking.
+- When you want two or three models to answer the same question, the agent runs one panel with those models instead of asking each one separately. You can still ask another model for a separate opinion afterwards.
+- The agent skips mumo for repetitive per-edit or per-item batch checks.
+- The agent no longer passes `application` to `list_models`: the defaults follow your plan alone.
+
 ## 0.10.3 — 2026-12-18
 
 Send the work itself, and keep revisions in one session.
