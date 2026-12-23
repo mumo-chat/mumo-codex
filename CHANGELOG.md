@@ -2,13 +2,13 @@
 
 ## 1.0.0 — 2026-12-22
 
-Reasoning levels, clearer follow-ups, and one panel when you want several models.
+Reasoning levels, and clearer instructions for follow-ups and multi-model questions.
 
-- Each model's default reasoning level is shown in `list_models`. mumo Premium users can ask for more or less reasoning, for each model. The choice stays in effect for later rounds until you change it.
-- When you ask to consult the same model or panel again about the same work, the agent continues that session and sends the revised material, for a panel or a single model. Your request is the approval. For a follow-up it thinks of itself, the rule is unchanged: it offers and waits, unless you have approved mumo follow-ups without asking.
-- When you want two or three models to answer the same question, the agent runs one panel with those models instead of asking each one separately. You can still ask another model for a separate opinion afterwards.
-- The agent skips mumo for repetitive per-edit or per-item batch checks.
-- The agent no longer passes `application` to `list_models`: the defaults follow your plan alone.
+- Each model's default reasoning level is now shown in `list_models`, and mumo Premium users can ask for more or less reasoning, for each model. A choice stays in effect for later rounds until you change it.
+- Instructions clarified to reinforce existing behavior:
+  - When you want the same model or panel to look again at the same work, the agent is more likely to continue the existing session than start a new one.
+  - When you want two or three models to answer the same question, the agent is more likely to create one deliberation than to send separate single-model requests.
+  - The agent is more likely to skip mumo for repetitive per-edit or per-item checks.
 
 ## 0.10.3 — 2026-12-18
 
