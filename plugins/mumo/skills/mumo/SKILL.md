@@ -147,7 +147,7 @@ Mumo surfaces fault lines and supporting arguments; it does not produce the deci
 
 ## If a call or session goes missing
 
-- **You can't tell whether a call went through** (a dropped connection, or no `session_id` came back): repeat it with exactly the same arguments. From the same app within 24 hours, that returns the original session or round, with no second charge.
+- **You can't tell whether a call went through** (a dropped connection, or no `session_id` came back): if you're in the same app and within 24 hours of sending it, repeat it with exactly the same arguments. Otherwise, look for the session with `list_sessions` before considering a replacement.
 - **A follow-up round failed and the user wants it run again:** reword the prompt. An identical call returns the first acknowledgement and starts nothing.
 - **You lost the `session_id`, or it doesn't match what the create call returned:** find it with `list_sessions` before starting a new session, and use the ID it returns.
 
