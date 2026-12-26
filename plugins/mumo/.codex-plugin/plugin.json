@@ -92,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "Clearer instructions for reading how the models react to each other, including when a model changes its view. The agent is asked to keep what it observed separate from its own theory, to offer mumo once when you have not asked for it, and to recover a lost session without starting a duplicate."
+        "release_notes": "Clearer guidance for interpreting model reactions, including when a model changes its view. The agent separates observations from working theories, suggests mumo when another perspective would materially improve an answer rather than running it unasked, and is better at recovering existing sessions."
       }
     }
   }

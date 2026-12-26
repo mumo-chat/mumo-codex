@@ -50,7 +50,7 @@ Put the question in `prompt` and the material you want reviewed verbatim in `ref
 
 When you're diagnosing a problem, separate what you observed from what you think it means. Give the evidence, label your explanation as a working theory, and ask what else could explain it. Models tend to build on whatever the prompt treats as settled.
 
-What you send goes to mumo and to the outside providers that serve the models. Redact secrets and API keys. Send the whole artifact. If you hit the length limit, send the most relevant sections verbatim and say what you omitted.
+What you send goes to mumo and to the outside providers that serve the models. Send the whole relevant artifact. Redact secrets, API keys, and unrelated sensitive information, and say what you omitted. If you hit the length limit, send the most relevant sections verbatim and say what you omitted.
 
 ## Basic loop
 
@@ -143,11 +143,11 @@ Mumo surfaces fault lines and supporting arguments; it does not produce the deci
 - **Do not** treat panel consensus as authority. The panel can be confidently wrong as a unit.
 - **Do** use the models' reactions to identify which assumptions drove the disagreement, and check whether those assumptions hold for the user's specific situation.
 - **Do not** mutate the workspace based on a model's suggestion without verifying with tests or the user.
-- **Do** spend your attention on the claims at the top of the Reactions list. That is where the decision hinges.
+- **Do** read the reactions from the top, then prioritize the claims that could change the user's decision, wherever they appear.
 
 ## If a call or session goes missing
 
-- **You can't tell whether a call went through** (a dropped connection, or no `session_id` came back): repeat it with exactly the same arguments. Within 24 hours that returns the original session or round, with no second charge.
+- **You can't tell whether a call went through** (a dropped connection, or no `session_id` came back): repeat it with exactly the same arguments. From the same app within 24 hours, that returns the original session or round, with no second charge.
 - **A follow-up round failed and the user wants it run again:** reword the prompt. An identical call returns the first acknowledgement and starts nothing.
 - **You lost the `session_id`, or it doesn't match what the create call returned:** find it with `list_sessions` before starting a new session, and use the ID it returns.
 
