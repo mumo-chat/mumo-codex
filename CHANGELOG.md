@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 — Unreleased
+## 1.0.1 — 2026-12-26
 
 Clearer instructions for reading the models' reactions and writing prompts.
 
