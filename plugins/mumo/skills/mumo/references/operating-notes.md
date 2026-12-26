@@ -10,7 +10,15 @@ Use `list_sessions` to recover sessions when:
 - a round timed out but may still be running
 - multiple sessions are active
 
-Use `get_session` for full state. Prefer `wait_for_round` while a round is in flight.
+Steps:
+
+1. Call `list_sessions` and look for your prompt. It shows only the start of each prompt and a few sessions per page, so confirm a likely match with `get_session`.
+2. If it is there, use the IDs `list_sessions` returned, not the ones in your context. Call `get_session` for full state, or `wait_for_round(session_id)` if a round may still be running: it resolves to the latest round.
+3. If it isn't there, call `create_deliberation` or `ask_a_model` again with the same arguments. If the first call did run, this returns the original session.
+
+Agent loops occasionally report a call that never ran. The strongest check is whether the `session_id` you are using matches the one the create call returned.
+
+On a long session, pass `detail: "compact"` to either read tool: each response is replaced by one line (the model and how it ended when it did not finish normally) and the reactions stay. A one-model round, or a round with no reactions, keeps its full text. To get a round's prose back, call `wait_for_round` with its `round_id` and `detail: "full"`.
 
 ## Idempotency
 

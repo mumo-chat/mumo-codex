@@ -1,6 +1,6 @@
 {
   "name": "mumo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. Or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
@@ -92,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "Each model's default reasoning level is now shown, and mumo Premium users can ask for more or less reasoning. Instructions clarified so when you want the same models to look again, that's more likely to continue an existing session than start a new one - and when you want 2 or 3 models to answer the same question, that's more likely to create a deliberation than to fan out single-model requests in parallel."
+        "release_notes": "Clearer instructions for reading how the models react to each other, including when a model changes its view. The agent is asked to keep what it observed separate from its own theory, to offer mumo once when you have not asked for it, and to recover a lost session without starting a duplicate."
       }
     }
   }
