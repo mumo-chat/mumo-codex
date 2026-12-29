@@ -74,7 +74,7 @@ Codex stores the sign-in and renews it. To disconnect later, run `codex mcp logo
 
 ### 4. Start a new thread and verify
 
-Start a new Codex thread (or restart Codex) so the server attaches. The mumo tools become available: `create_deliberation`, `ask_a_model`, `wait_for_round`, `append_round`, `get_session`, `list_sessions`, `list_models`, `share_session`, `get_credit`.
+Start a new Codex thread (or restart Codex) so the server attaches. The mumo tools become available: `create_deliberation`, `ask_a_model`, `wait_for_round`, `append_round`, `create_upload`, `get_session`, `list_sessions`, `list_models`, `share_session`, `get_credit`.
 
 Check the sign-in:
 

@@ -1,6 +1,6 @@
 {
   "name": "mumo",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Multiple AI models respond to your prompt, then challenge and build on each other's answers. Or ask one model for a second opinion. US & Canada only.",
   "author": {
     "name": "mumo",
@@ -92,7 +92,7 @@
       },
       "publication": {
         "countries": ["US", "CA"],
-        "release_notes": "Clearer guidance for interpreting model reactions, including when a model changes its view. The agent separates observations from working theories, suggests mumo when another perspective would materially improve an answer rather than running it unasked, and is better at recovering existing sessions."
+        "release_notes": "Your agent can now send public web pages to a mumo panel. Give it a link, and the models read the page's text. Your agent can now send images to a mumo panel, so you can ask for feedback on a design or a screenshot. 3-model panels no longer require selecting the models (Premium-only). Answers that failed usually aren't charged, and the instructions now say so."
       }
     }
   }
